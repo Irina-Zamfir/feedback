@@ -15,6 +15,73 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+TEMPLATES = {
+    "multumit": {
+        "positive": [
+            "Explicatiile de la {curs} oferite de {prof} au fost utile si clare.",
+            "Mi-a placut modul in care {prof} a structurat materia.",
+            "Interactiunea dintre {prof} si studenti la cursul {curs}, a fost foarte ok.",
+            "Materialele prezentate de {prof} pentru cursul {curs} sunt foarte bine documentate."
+        ],
+        "improve": [
+            "Nu as schimba nimic.",
+            "Totul a fost perfect.",
+            "-"
+        ],
+        "problem": [
+            "Nu am intampinat nicio problema la cursul {curs}.",
+            "Nu am ce sa ii reprosez profului {prof}.",
+            "-"
+        ],
+        "other": [
+            "As vrea sa stiu daca exista materiale in plus pentru cursul {curs}.",
+            "Am o intrebare administrativa legata de materia {curs} si de proful {prof}."
+        ]
+    },
+    
+    "constructiv": {
+        "positive": [
+            "Explicatiile de la {curs} oferite de {prof} au fost utile.",
+            "Interactiunea dintre {prof} si studenti la cursul {curs}, a fost ok in mare parte."
+        ],
+        "improve": [
+            "Ar fi util ca la {curs}, {prof} sa ofere mai multe exemple.",
+            "Ritmul de predare al profului {prof}, sa fie mai lent la cursul {curs}.",
+            "Mi-as dori mai mult suport vizual la cursul {curs}, in timpul prezentarilor."
+        ],
+        "problem": [
+            "Am intampinat dificultati in a intelege unele concepte de la {curs}, predate de {prof}.",
+            "Materia de la cursul {curs} si de la laborator nu este intotdeauna aceeasi."
+        ],
+        "other": [
+            "Am o intrebare administrativa legata de materia {curs} si de proful {prof}.",
+            "As vrea sa stiu daca exista materiale in plus pentru cursul {curs}."
+        ]
+    },
+    
+    "nemultumit": {
+        "positive": [
+            "Nimic.",
+            "Nu am ce sa laud.",
+            "-"
+        ],
+        "improve": [
+            "Abordarea profului {prof} la cursul {curs} ar trebui schimbata complet.",
+            "Metoda de predare trebuie sa fie mai accesibila pentru studenti.",
+            "Trebuie lucrat urgent la corelarea materiei dintre curs si laborator."
+        ],
+        "problem": [
+            "Am intampinat dificultati majore in a intelege conceptele de la {curs}, predate de {prof}.",
+            "Materia de la cursul {curs} si de la laborator nu este aceeasi.",
+            "Sistemul de evaluare propus de {prof}, la cursul {curs}, nu este facut sa avantajeze studentii."
+        ],
+        "other": [
+            "Mi-as dori ca materia {curs} sa fie pusa altfel in orar.",
+            "Consider ca structura cursului {curs} trebuie regandita din zero."
+        ]
+    }
+}
+
 def load_config(filename='config.conf'):
     config_values = {
         'min_students': 20,
